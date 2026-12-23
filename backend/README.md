@@ -1,6 +1,6 @@
-# Website SMP Muhammadiyah 1 Simpon — Backend
+# Website SMP Muhammadiyah 1 Simpon
 
-Backend REST API untuk website profil **SMP Muhammadiyah 1 Simpon** (AUM Pendidikan) pada Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Seluruh konten dikelola pengurus/admin melalui Django Admin dan endpoint kelola tanpa mengubah kode.
+Aplikasi profil **SMP Muhammadiyah 1 Simpon** (AUM Pendidikan) yang dibuat untuk pemenuhan Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Seluruh konten dikelola pengurus/admin melalui Django Admin dan API tanpa mengubah kode.
 
 ## Teknologi
 
@@ -11,7 +11,7 @@ Backend REST API untuk website profil **SMP Muhammadiyah 1 Simpon** (AUM Pendidi
 - `drf-spectacular` (dokumentasi API OpenAPI / Swagger UI)
 - SQLite (pengembangan lokal) / PostgreSQL (produksi via `DATABASE_URL`)
 
-## Fitur Backend (Bagian A)
+## Fitur
 
 - **Profil**: informasi organisasi (singleton/1 baris), sejarah, visi, misi, kontak resmi, hero, dan 3 angka penting
 - **Pengurus**: daftar pimpinan/pengurus beserta jabatan, periode, foto, dan urutan tampil
