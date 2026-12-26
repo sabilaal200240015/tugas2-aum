@@ -1,22 +1,45 @@
 services:
-  backend:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tugas2_aum
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tugas2_aum"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
     build:
       context: ./backend
-    ports:
-      - "8000:8000"
+    restart: unless-stopped
     env_file:
       - ./backend/.env
     environment:
-      - DEBUG=True
-    restart: unless-stopped
+      DATABASE_URL: postgres://postgres:postgrespassword@db:5432/tugas2_aum
+      DEBUG: "False"
+    ports:
+      - "8000:8000"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
 
-  frontend:
+  web:
     build:
       context: ./frontend
-      args:
-        VITE_API_URL: http://localhost:8000
+    restart: unless-stopped
     ports:
       - "3000:80"
     depends_on:
-      - backend
-    restart: unless-stopped
+      - api
+
+volumes:
+  postgres_data:
+  media_data:
