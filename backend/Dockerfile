@@ -21,12 +21,7 @@ COPY . .
 RUN mkdir -p /app/media /app/staticfiles \
     && SECRET_KEY=build-only-key DEBUG=False uv run python manage.py collectstatic --noinput
 
-# Buat user non-root
-RUN adduser --disabled-password --gecos "" appuser \
-    && chown -R appuser:appuser /app
-USER appuser
-
 EXPOSE 8000
 
 # Jalankan migrate lalu Gunicorn di port dari variabel PORT (default 8000)
-CMD ["sh", "-c", "uv run python manage.py migrate --noinput && uv run gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
+CMD ["sh", "-c", "/app/.venv/bin/python manage.py migrate --noinput && /app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
