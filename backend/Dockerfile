@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Pasang uv dari image resmi
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
@@ -33,4 +33,4 @@ USER appuser
 EXPOSE 8000
 
 # Jalankan migrate lalu Gunicorn dari .venv langsung pada port dari variabel PORT (default 8000)
-CMD ["sh", "-c", "/app/.venv/bin/python manage.py migrate --noinput && /app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
+CMD ["sh", "-c", "/app/.venv/bin/python manage.py migrate --noinput && exec /app/.venv/bin/gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]

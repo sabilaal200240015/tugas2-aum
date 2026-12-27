@@ -1,11 +1,12 @@
 from django.utils import timezone
 from rest_framework import filters, mixins, viewsets
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, DjangoModelPermissions
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
+from .permissions import IsAdminStaffOnly
 from .models import (
     Agenda,
     Berita,
@@ -15,7 +16,6 @@ from .models import (
     Profil,
     TautanTerkait,
 )
-from .permissions import IsAdminStaffOnly
 from .serializers import (
     AgendaSerializer,
     BeritaSerializer,
@@ -108,7 +108,7 @@ class PesanMasukViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
 class KelolaBeritaViewSet(viewsets.ModelViewSet):
     queryset = Berita.objects.all().order_by("-tanggal_terbit")
     serializer_class = BeritaSerializer
-    permission_classes = [IsAdminStaffOnly]
+    permission_classes = [IsAdminStaffOnly, DjangoModelPermissions]
     lookup_field = "slug"
 
 
@@ -120,4 +120,4 @@ class KelolaPesanViewSet(
 ):
     queryset = PesanMasuk.objects.all().order_by("-waktu_kirim")
     serializer_class = PesanMasukKelolaSerializer
-    permission_classes = [IsAdminStaffOnly]
+    permission_classes = [IsAdminStaffOnly, DjangoModelPermissions]
