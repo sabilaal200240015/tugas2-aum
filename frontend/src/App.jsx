@@ -1,17 +1,26 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
+import Profil from './pages/Profil';
+import Berita from './pages/Berita';
+import Kontak from './pages/Kontak';
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/profil" element={<div style={{ padding: '2rem', textAlign: 'center' }}><h2>Halaman Profil Sekolah</h2></div>} />
-        <Route path="/berita" element={<div style={{ padding: '2rem', textAlign: 'center' }}><h2>Halaman Berita & Pengumuman</h2></div>} />
-        <Route path="/kontak" element={<div style={{ padding: '2rem', textAlign: 'center' }}><h2>Halaman Kontak</h2></div>} />
-      </Routes>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <Navbar />
+        <div style={{ flex: 1 }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/profil" element={<Profil />} />
+            <Route path="/berita" element={<Berita />} />
+            <Route path="/kontak" element={<Kontak />} />
+          </Routes>
+        </div>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
