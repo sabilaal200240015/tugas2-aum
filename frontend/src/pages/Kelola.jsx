@@ -7,7 +7,7 @@ const emptyForm = {
   ringkasan: '',
   isi: '',
   tanggal_terbit: new Date().toISOString().slice(0, 10),
-  status_terbit: 'draf',
+  status: 'draf',
   gambar_sampul: null,
 };
 
@@ -69,7 +69,7 @@ export default function Kelola() {
     fd.append('ringkasan', form.ringkasan);
     fd.append('isi', form.isi);
     fd.append('tanggal_terbit', form.tanggal_terbit);
-    fd.append('status_terbit', form.status_terbit);
+    fd.append('status', form.status);
     if (form.gambar_sampul) {
       fd.append('gambar_sampul', form.gambar_sampul);
     }
@@ -93,22 +93,22 @@ export default function Kelola() {
   };
 
   const handleEdit = (item) => {
-    setEditId(item.id);
+    setEditId(item.slug);
     setForm({
       judul: item.judul || '',
       ringkasan: item.ringkasan || '',
       isi: item.isi || '',
       tanggal_terbit: item.tanggal_terbit ? item.tanggal_terbit.slice(0, 10) : '',
-      status_terbit: item.status_terbit || 'draf',
+      status: item.status || 'draf',
       gambar_sampul: null,
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (slug) => {
     if (!window.confirm('Yakin ingin menghapus berita ini?')) return;
     try {
-      await apiFetch(`/kelola/berita/${id}/`, { method: 'DELETE' });
+      await apiFetch(`/kelola/berita/${slug}/`, { method: 'DELETE' });
       setMessage('Berita berhasil dihapus.');
       loadData();
     } catch {
@@ -175,8 +175,8 @@ export default function Kelola() {
               style={styles.input}
             />
             <select
-              value={form.status_terbit}
-              onChange={(e) => setForm({ ...form, status_terbit: e.target.value })}
+              value={form.status}
+              onChange={(e) => setForm({ ...form, status: e.target.value })}
               style={styles.input}
             >
               <option value="draf">Draf</option>
@@ -230,13 +230,13 @@ export default function Kelola() {
                     <td style={styles.td}>{item.judul}</td>
                     <td style={styles.td}>{item.tanggal_terbit}</td>
                     <td style={styles.td}>
-                      <span style={item.status_terbit === 'terbit' ? styles.badgeGreen : styles.badgeGray}>
-                        {item.status_terbit}
+                      <span style={item.status === 'terbit' ? styles.badgeGreen : styles.badgeGray}>
+                        {item.status}
                       </span>
                     </td>
                     <td style={styles.td}>
                       <button onClick={() => handleEdit(item)} style={styles.smallBtn}>Ubah</button>{' '}
-                      <button onClick={() => handleDelete(item.id)} style={styles.dangerBtn}>Hapus</button>
+                      <button onClick={() => handleDelete(item.slug)} style={styles.dangerBtn}>Hapus</button>
                     </td>
                   </tr>
                 ))}

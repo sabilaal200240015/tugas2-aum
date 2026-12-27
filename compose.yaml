@@ -1,19 +1,4 @@
 services:
-  db:
-    image: postgres:17
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: tugas2_aum
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d tugas2_aum"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
   api:
     build:
       context: ./backend
@@ -21,19 +6,13 @@ services:
     env_file:
       - ./backend/.env
     environment:
-      DATABASE_URL: postgres://postgres:postgrespassword@db:5432/tugas2_aum
       DEBUG: "False"
-      SECRET_KEY: "compose-development-secret-key-ganti-untuk-production"
       ALLOWED_HOSTS: "localhost,127.0.0.1,api"
       CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173"
     ports:
       - "8000:8000"
     volumes:
       - media_data:/app/media
-    depends_on:
-      db:
-        condition: service_healthy
-
   web:
     build:
       context: ./frontend
@@ -46,5 +25,4 @@ services:
       - api
 
 volumes:
-  postgres_data:
   media_data:
