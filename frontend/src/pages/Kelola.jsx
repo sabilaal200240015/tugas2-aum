@@ -55,7 +55,7 @@ export default function Kelola() {
       navigate('/masuk', { replace: true });
       return;
     }
-    loadData();
+    Promise.resolve().then(loadData);
   }, [navigate, loadData]);
 
   const handleSubmitBerita = async (e) => {

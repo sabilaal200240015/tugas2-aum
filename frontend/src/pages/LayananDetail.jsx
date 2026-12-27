@@ -11,19 +11,21 @@ export default function LayananDetail() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-    setError('');
-    apiFetch(`/layanan/${slug}/`)
-      .then((data) => {
-        setItem(data);
-        document.title = `${data.nama} — SMP Muhammadiyah 1 Simpon`;
-      })
-      .catch((err) => {
-        if (err.status === 404) setNotFound(true);
-        else setError('Gagal memuat detail layanan.');
-      })
-      .finally(() => setLoading(false));
+    Promise.resolve().then(() => {
+      setLoading(true);
+      setNotFound(false);
+      setError('');
+      apiFetch(`/layanan/${slug}/`)
+        .then((data) => {
+          setItem(data);
+          document.title = `${data.nama} — SMP Muhammadiyah 1 Simpon`;
+        })
+        .catch((err) => {
+          if (err.status === 404) setNotFound(true);
+          else setError('Gagal memuat detail layanan.');
+        })
+        .finally(() => setLoading(false));
+    });
   }, [slug]);
 
   if (loading) return <main style={styles.container}><p>Memuat detail layanan...</p></main>;

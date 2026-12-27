@@ -12,25 +12,26 @@ export default function BeritaDetail() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-    setError('');
-
-    apiFetch(`/berita/${slug}/`)
-      .then((data) => {
-        setBerita(data);
-        document.title = `${data.judul} — SMP Muhammadiyah 1 Simpon`;
-        return apiFetch('/berita/');
-      })
-      .then((listData) => {
-        const list = Array.isArray(listData) ? listData : listData.results || [];
-        setLainnya(list.filter((b) => b.slug !== slug).slice(0, 3));
-      })
-      .catch((err) => {
-        if (err.status === 404) setNotFound(true);
-        else setError('Gagal memuat berita.');
-      })
-      .finally(() => setLoading(false));
+    Promise.resolve().then(() => {
+      setLoading(true);
+      setNotFound(false);
+      setError('');
+      apiFetch(`/berita/${slug}/`)
+        .then((data) => {
+          setBerita(data);
+          document.title = `${data.judul} — SMP Muhammadiyah 1 Simpon`;
+          return apiFetch('/berita/');
+        })
+        .then((listData) => {
+          const list = Array.isArray(listData) ? listData : listData.results || [];
+          setLainnya(list.filter((b) => b.slug !== slug).slice(0, 3));
+        })
+        .catch((err) => {
+          if (err.status === 404) setNotFound(true);
+          else setError('Gagal memuat berita.');
+        })
+        .finally(() => setLoading(false));
+    });
   }, [slug]);
 
   if (loading) return <main style={styles.container}><p>Memuat berita...</p></main>;
