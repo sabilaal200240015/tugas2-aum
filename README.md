@@ -21,6 +21,19 @@ Project website profil SMP Muhammadiyah 1 Simpon (AUM Pendidikan) untuk memenuhi
 - Django Admin: kustomisasi panel untuk semua model (pesan masuk read-only, slug otomatis, dll.)
 - Dokumentasi API: OpenAPI (/api/schema/) dan Swagger UI (/api/docs/)
 
+#### Menjalankan seluruh aplikasi dengan Docker Compose
+
+Dari direktori root repository, salin konfigurasi backend lalu jalankan layanan:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+docker compose up --build
+```
+
+Frontend tersedia di `http://localhost:3000` dan API di `http://localhost:8000/api/`.
+Migrasi database berjalan otomatis saat container API dimulai. Untuk mengisi data contoh,
+jalankan `docker compose exec api /app/.venv/bin/python manage.py seed_data`.
+
 #### Cara menjalankan lokal
 cd backend
 uv sync
