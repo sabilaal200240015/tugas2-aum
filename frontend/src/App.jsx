@@ -16,9 +16,9 @@ import NotFound from './pages/NotFound'
 export default function App() {
   return (
     <BrowserRouter>
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="app-shell">
         <Navbar />
-        <div style={{ flex: 1 }}>
+        <div className="app-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/profil" element={<Profil />} />

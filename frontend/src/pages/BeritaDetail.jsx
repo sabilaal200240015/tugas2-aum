@@ -69,16 +69,16 @@ export default function BeritaDetail() {
 
 const styles = {
   container: { maxWidth: 850, margin: '2rem auto', padding: '0 1rem' },
-  back: { color: '#0f4c3a', textDecoration: 'none', fontWeight: 'bold', display: 'inline-block', marginBottom: '1rem' },
-  heading: { color: '#0f4c3a', margin: '0.3rem 0' },
+  back: { color: '#3b4194', textDecoration: 'none', fontWeight: 'bold', display: 'inline-block', marginBottom: '1rem' },
+  heading: { color: '#3b4194', margin: '0.3rem 0' },
   date: { color: '#6b7280', fontSize: '0.9rem', marginBottom: '1rem' },
   img: { width: '100%', maxHeight: 400, objectFit: 'cover', borderRadius: 10, marginBottom: '1.2rem' },
   content: { fontSize: '1rem', lineHeight: 1.75, color: '#1f2937', whiteSpace: 'pre-line' },
   related: { marginTop: '3rem', borderTop: '1px solid #d1e7dd', paddingTop: '1.5rem' },
-  subHeading: { color: '#0f4c3a', fontSize: '1.2rem', marginBottom: '0.8rem' },
+  subHeading: { color: '#3b4194', fontSize: '1.2rem', marginBottom: '0.8rem' },
   list: { paddingLeft: '1.2rem' },
   listItem: { marginBottom: '0.5rem' },
-  link: { color: '#0f4c3a', fontWeight: '500', textDecoration: 'none' },
+  link: { color: '#3b4194', fontWeight: '500', textDecoration: 'none' },
   smallDate: { color: '#6b7280', fontSize: '0.85rem' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.75rem', borderRadius: 8 },
 };

@@ -1,78 +1,69 @@
-import { useEffect, useState } from 'react';
-import { apiFetch } from '../services/api';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { apiFetch } from '../services/api'
+
+const navigation = [
+  { to: '/profil', label: 'Profil Sekolah' },
+  { to: '/layanan', label: 'Program & Layanan' },
+  { to: '/berita', label: 'Berita' },
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/kontak', label: 'Kontak' },
+]
 
 export default function Footer() {
-  const [tautan, setTautan] = useState([]);
+  const [tautan, setTautan] = useState([])
 
   useEffect(() => {
     apiFetch('/tautan/')
       .then((data) => setTautan(Array.isArray(data) ? data : data.results || []))
-      .catch(() => setTautan([]));
-  }, []);
+      .catch(() => setTautan([]))
+  }, [])
 
   return (
-    <footer style={styles.footer}>
-      <div style={styles.container}>
-        <div style={styles.grid}>
-          <div>
-            <p style={styles.title}>SMP Muhammadiyah 1 Simpon</p>
-            <p style={styles.text}>Jl. Simpon, Surakarta, Jawa Tengah</p>
-            <p style={styles.text}>Email: info@salsabila.my.id</p>
-          </div>
-
-          {tautan.length > 0 && (
-            <div>
-              <p style={styles.title}>Tautan Terkait</p>
-              <ul style={styles.list}>
-                {tautan.map((item) => (
-                  <li key={item.id || item.url}>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={styles.link}
-                    >
-                      {item.nama}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+    <footer className="site-footer">
+      <div className="footer-main content-width">
+        <div className="footer-school">
+          <Link to="/" className="footer-brand">
+            <img src="/logo-smp-muhammadiyah-1-simpon.png" alt="" />
+            <span>
+              <strong>SMP Muhammadiyah 1</strong>
+              <small>SIMPON · SURAKARTA</small>
+            </span>
+          </Link>
+          <p>
+            Mendidik generasi berilmu, berakhlak mulia, dan siap berkarya
+            berlandaskan nilai-nilai Islam.
+          </p>
+          <span className="footer-address">Jl. Simpon, Surakarta, Jawa Tengah</span>
         </div>
 
-        <hr style={styles.divider} />
+        <div className="footer-column">
+          <h2>Jelajahi</h2>
+          {navigation.map((item) => (
+            <Link to={item.to} key={item.to}>{item.label}</Link>
+          ))}
+        </div>
 
-        <p style={styles.disclaimer}>
-          Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi SMP Muhammadiyah 1 Simpon.
-        </p>
-        <p style={styles.credit}>
-          Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
-        </p>
+        {tautan.length > 0 && (
+          <div className="footer-column">
+            <h2>Tautan terkait</h2>
+            {tautan.map((item) => (
+              <a href={item.url} key={item.id || item.url} target="_blank" rel="noreferrer">
+                {item.nama}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="footer-bottom">
+        <div className="footer-bottom-inner content-width">
+          <span>© {new Date().getFullYear()} SMP Muhammadiyah 1 Simpon</span>
+          <span className="footer-disclaimer">
+            Website ini merupakan proyek informasi dan bukan website resmi sekolah.
+          </span>
+        </div>
       </div>
     </footer>
-  );
+  )
 }
-
-const styles = {
-  footer: {
-    background: '#0f4c3a',
-    color: '#e6f4ea',
-    padding: '2rem 1rem 1.5rem',
-    marginTop: '3rem',
-  },
-  container: { maxWidth: 1100, margin: '0 auto' },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-    gap: '1.5rem',
-    marginBottom: '1.2rem',
-  },
-  title: { margin: '0 0 0.5rem', fontWeight: 'bold', fontSize: '1rem' },
-  text: { margin: '0.2rem 0', fontSize: '0.9rem', opacity: 0.9 },
-  list: { listStyle: 'none', padding: 0, margin: 0 },
-  link: { color: '#cde8d5', textDecoration: 'none', fontSize: '0.9rem', lineHeight: 1.8 },
-  divider: { border: 'none', borderTop: '1px solid rgba(255,255,255,0.2)', margin: '1rem 0' },
-  disclaimer: { margin: '0.3rem 0', fontSize: '0.85rem', textAlign: 'center', fontWeight: '500' },
-  credit: { margin: '0.3rem 0 0', fontSize: '0.78rem', textAlign: 'center', opacity: 0.8 },
-};

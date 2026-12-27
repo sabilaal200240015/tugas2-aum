@@ -16,7 +16,7 @@ const beritaList = [
 export default function Berita() {
   return (
     <main style={{ maxWidth: 1000, margin: '0 auto', padding: '2.5rem 1rem' }}>
-      <h1 style={{ color: '#0f4c3a', marginBottom: '1.5rem' }}>Berita & Pengumuman</h1>
+      <h1 style={{ color: '#3b4194', marginBottom: '1.5rem' }}>Berita & Pengumuman</h1>
       <div style={{ display: 'grid', gap: '1.2rem' }}>
         {beritaList.map((item) => (
           <article key={item.id} style={styles.card}>
@@ -32,7 +32,7 @@ export default function Berita() {
 
 const styles = {
   card: { background: '#fff', border: '1px solid #d9e6e0', padding: '1.5rem', borderRadius: 10 },
-  date: { fontSize: '0.85rem', color: '#0f4c3a', fontWeight: 'bold' },
+  date: { fontSize: '0.85rem', color: '#3b4194', fontWeight: 'bold' },
   title: { margin: '0.4rem 0 0.6rem', color: '#222', fontSize: '1.25rem' },
   text: { margin: 0, color: '#555', lineHeight: 1.6 },
 };

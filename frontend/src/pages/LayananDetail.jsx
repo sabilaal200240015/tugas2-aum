@@ -45,8 +45,8 @@ export default function LayananDetail() {
 
 const styles = {
   container: { maxWidth: 850, margin: '2rem auto', padding: '0 1rem' },
-  back: { color: '#0f4c3a', textDecoration: 'none', fontWeight: 'bold', display: 'inline-block', marginBottom: '1rem' },
-  heading: { color: '#0f4c3a', margin: '0.5rem 0 1rem' },
+  back: { color: '#3b4194', textDecoration: 'none', fontWeight: 'bold', display: 'inline-block', marginBottom: '1rem' },
+  heading: { color: '#3b4194', margin: '0.5rem 0 1rem' },
   img: { width: '100%', maxHeight: 380, objectFit: 'cover', borderRadius: 10, marginBottom: '1.2rem' },
   ringkasan: { fontSize: '1.05rem', fontWeight: '500', color: '#1f2937', lineHeight: 1.6 },
   deskripsi: { fontSize: '0.98rem', color: '#374151', lineHeight: 1.7, whiteSpace: 'pre-line', marginTop: '1rem' },

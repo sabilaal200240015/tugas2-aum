@@ -1,47 +1,69 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+
+const links = [
+  { to: '/profil', label: 'Profil' },
+  { to: '/layanan', label: 'Program' },
+  { to: '/berita', label: 'Berita' },
+  { to: '/agenda', label: 'Agenda' },
+  { to: '/kontak', label: 'Kontak' },
+]
 
 export default function Navbar() {
-  return (
-    <nav style={styles.nav}>
-      <div style={styles.container}>
-        <Link to="/" style={styles.brand}>
-          SMP Muhammadiyah 1 Simpon
-        </Link>
-        <div style={styles.links}>
-          <Link to="/" style={styles.link}>Beranda</Link>
-          <Link to="/profil" style={styles.link}>Profil</Link>
-          <Link to="/layanan" style={styles.link}>Layanan</Link>
-          <Link to="/berita" style={styles.link}>Berita</Link>
-          <Link to="/agenda" style={styles.link}>Agenda</Link>
-          <Link to="/kontak" style={styles.link}>Kontak</Link>
-          <Link to="/masuk" style={styles.loginBtn}>Masuk</Link>
-        </div>
-      </div>
-    </nav>
-  );
-}
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = () => setMenuOpen(false)
 
-const styles = {
-  nav: { background: '#0f4c3a', padding: '0.9rem 1rem', color: '#fff' },
-  container: {
-    maxWidth: 1100,
-    margin: '0 auto',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '0.8rem',
-  },
-  brand: { color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '1.1rem' },
-  links: { display: 'flex', alignItems: 'center', gap: '1.1rem', flexWrap: 'wrap' },
-  link: { color: '#e6f4ea', textDecoration: 'none', fontSize: '0.95rem' },
-  loginBtn: {
-    background: '#fff',
-    color: '#0f4c3a',
-    padding: '0.35rem 0.9rem',
-    borderRadius: 6,
-    textDecoration: 'none',
-    fontWeight: 'bold',
-    fontSize: '0.9rem',
-  },
-};
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+        <Link to="/" className="brand" onClick={closeMenu} aria-label="SMP Muhammadiyah 1 Simpon, beranda">
+          <img
+            className="brand-logo"
+            src="/logo-smp-muhammadiyah-1-simpon.png"
+            alt=""
+          />
+          <span className="brand-copy">
+            <strong>SMP Muhammadiyah 1</strong>
+            <small>SIMPON · SURAKARTA</small>
+          </span>
+        </Link>
+
+        <button
+          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
+          type="button"
+          aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav
+          className={`primary-nav${menuOpen ? ' is-open' : ''}`}
+          id="primary-navigation"
+          aria-label="Navigasi utama"
+        >
+          <NavLink to="/" end onClick={closeMenu} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+            Beranda
+          </NavLink>
+          {links.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={closeMenu}
+              className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}
+            >
+              {label}
+            </NavLink>
+          ))}
+          <NavLink to="/masuk" onClick={closeMenu} className="nav-portal">
+            Portal Pengurus <span aria-hidden="true">↗</span>
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  )
+}

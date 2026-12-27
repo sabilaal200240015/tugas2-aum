@@ -44,13 +44,13 @@ export default function Layanan() {
 
 const styles = {
   container: { maxWidth: 1100, margin: '2rem auto', padding: '0 1rem' },
-  heading: { color: '#0f4c3a', marginBottom: '1.5rem' },
+  heading: { color: '#3b4194', marginBottom: '1.5rem' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.75rem', borderRadius: 8 },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' },
   card: { border: '1px solid #d1e7dd', borderRadius: 10, overflow: 'hidden', background: '#fff' },
   img: { width: '100%', height: 170, objectFit: 'cover' },
   body: { padding: '1rem' },
-  title: { margin: '0 0 0.5rem', fontSize: '1.15rem', color: '#0f4c3a' },
+  title: { margin: '0 0 0.5rem', fontSize: '1.15rem', color: '#3b4194' },
   text: { margin: '0 0 1rem', fontSize: '0.92rem', color: '#374151', lineHeight: 1.5 },
-  link: { color: '#0f4c3a', fontWeight: 'bold', textDecoration: 'none', fontSize: '0.9rem' },
+  link: { color: '#3b4194', fontWeight: 'bold', textDecoration: 'none', fontSize: '0.9rem' },
 };

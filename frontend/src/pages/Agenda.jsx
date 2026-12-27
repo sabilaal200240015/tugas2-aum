@@ -55,11 +55,11 @@ export default function Agenda() {
 
 const styles = {
   container: { maxWidth: 900, margin: '2rem auto', padding: '0 1rem' },
-  heading: { color: '#0f4c3a', marginBottom: '1.5rem' },
+  heading: { color: '#3b4194', marginBottom: '1.5rem' },
   section: { marginBottom: '2.5rem' },
-  subHeading: { color: '#0f4c3a', borderBottom: '2px solid #0f4c3a', paddingBottom: '0.4rem', marginBottom: '1rem' },
+  subHeading: { color: '#3b4194', borderBottom: '2px solid #3b4194', paddingBottom: '0.4rem', marginBottom: '1rem' },
   card: { border: '1px solid #d1e7dd', borderRadius: 10, padding: '1rem 1.2rem', marginBottom: '1rem', background: '#fff' },
-  title: { margin: '0 0 0.4rem', color: '#0f4c3a' },
+  title: { margin: '0 0 0.4rem', color: '#3b4194' },
   meta: { margin: '0.2rem 0', fontSize: '0.92rem', color: '#374151' },
   text: { margin: '0.5rem 0 0', fontSize: '0.92rem', color: '#4b5563' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.75rem', borderRadius: 8 },

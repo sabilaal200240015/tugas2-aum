@@ -86,11 +86,11 @@ export default function Masuk() {
 const styles = {
   container: { maxWidth: 440, margin: '4rem auto', padding: '0 1rem' },
   card: { border: '1px solid #d1e7dd', borderRadius: 12, padding: '2rem', background: '#fff' },
-  heading: { color: '#0f4c3a', margin: '0 0 0.3rem', fontSize: '1.6rem' },
+  heading: { color: '#3b4194', margin: '0 0 0.3rem', fontSize: '1.6rem' },
   sub: { color: '#6b7280', fontSize: '0.92rem', marginBottom: '1.5rem' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.7rem', borderRadius: 8, fontSize: '0.9rem', marginBottom: '1rem' },
   form: { display: 'flex', flexDirection: 'column', gap: '1rem' },
   label: { display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.92rem', fontWeight: '500', color: '#1f2937' },
   input: { padding: '0.65rem 0.8rem', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: '0.95rem' },
-  button: { background: '#0f4c3a', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 'bold', fontSize: '0.95rem', cursor: 'pointer', marginTop: '0.5rem' },
+  button: { background: '#3b4194', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 'bold', fontSize: '0.95rem', cursor: 'pointer', marginTop: '0.5rem' },
 };

@@ -137,10 +137,10 @@ export default function Kontak() {
 
 const styles = {
   container: { maxWidth: 1000, margin: '2rem auto', padding: '0 1rem' },
-  heading: { color: '#0f4c3a', marginBottom: '1.5rem' },
+  heading: { color: '#3b4194', marginBottom: '1.5rem' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' },
   card: { border: '1px solid #d1e7dd', borderRadius: 10, padding: '1.5rem', background: '#fff' },
-  subHeading: { color: '#0f4c3a', margin: '0 0 1rem', fontSize: '1.2rem' },
+  subHeading: { color: '#3b4194', margin: '0 0 1rem', fontSize: '1.2rem' },
   info: { margin: '0.6rem 0', fontSize: '0.95rem', color: '#374151', lineHeight: 1.5 },
   form: { display: 'flex', flexDirection: 'column', gap: '0.9rem' },
   label: { display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.9rem', fontWeight: '500', color: '#1f2937' },
@@ -148,5 +148,5 @@ const styles = {
   fieldError: { color: '#b91c1c', fontSize: '0.82rem' },
   errorBox: { color: '#b91c1c', background: '#fee2e2', padding: '0.7rem', borderRadius: 8, fontSize: '0.9rem', marginBottom: '0.8rem' },
   success: { color: '#065f46', background: '#d1fae5', padding: '0.7rem', borderRadius: 8, fontSize: '0.9rem', marginBottom: '0.8rem' },
-  button: { background: '#0f4c3a', color: '#fff', border: 'none', padding: '0.7rem', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' },
+  button: { background: '#3b4194', color: '#fff', border: 'none', padding: '0.7rem', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' },
 };
