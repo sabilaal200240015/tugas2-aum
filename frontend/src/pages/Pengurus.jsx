@@ -3,6 +3,7 @@ import { apiFetch } from '../services/api'
 
 export default function Pengurus() {
   const [pengurus, setPengurus] = useState([])
+  const [fotoGagal, setFotoGagal] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -66,12 +67,21 @@ export default function Pengurus() {
                 .map((part) => part[0])
                 .join('')
                 .toUpperCase()
+              const periode = person.periode?.trim()
 
               return (
                 <article className="person-card" key={person.id}>
                   <div className="person-portrait">
-                    {person.foto ? (
-                      <img src={person.foto} alt={`Foto ${person.nama}`} loading="lazy" />
+                    {person.foto && !fotoGagal[person.id] ? (
+                      <img
+                        src={person.foto}
+                        alt={`Foto ${person.nama}`}
+                        loading="lazy"
+                        onError={() => setFotoGagal((previous) => ({
+                          ...previous,
+                          [person.id]: true,
+                        }))}
+                      />
                     ) : (
                       <span className="person-initials" aria-hidden="true">
                         {initials || '?'}
@@ -79,8 +89,8 @@ export default function Pengurus() {
                     )}
                   </div>
                   <div className="person-details">
-                    {person.periode && (
-                      <span className="person-period">Periode {person.periode}</span>
+                    {periode && periode !== '-' && (
+                      <span className="person-period">Periode {periode}</span>
                     )}
                     <h3>{person.nama}</h3>
                     <p>{person.jabatan}</p>

@@ -40,6 +40,14 @@ jalankan `docker compose exec api /app/.venv/bin/python manage.py seed_data`. Fi
 menggunakan SQLite untuk pengembangan langsung; Compose akan menggunakan `DATABASE_URL`
 dari `backend/.env`.
 
+#### Penyimpanan foto bersama dengan Cloudinary
+
+Tambahkan `CLOUDINARY_URL` dari dashboard Cloudinary ke `backend/.env`. Jangan masukkan
+kredensial ke source code atau commit file `.env`. Setelah mengaktifkannya, rebuild backend
+dengan `docker compose up --build`. Upload foto berikutnya lewat Django Admin akan disimpan
+di Cloudinary dan dapat ditampilkan dari semua perangkat. Foto yang sebelumnya tersimpan
+di volume lokal tidak dipindahkan otomatis; unggah ulang melalui admin setelah konfigurasi.
+
 #### Cara menjalankan lokal
 cd backend
 uv sync
