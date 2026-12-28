@@ -40,13 +40,21 @@ jalankan `docker compose exec api /app/.venv/bin/python manage.py seed_data`. Fi
 menggunakan SQLite untuk pengembangan langsung; Compose akan menggunakan `DATABASE_URL`
 dari `backend/.env`.
 
-#### Penyimpanan foto bersama dengan Cloudinary
+#### Penyimpanan foto di database Neon
 
-Tambahkan `CLOUDINARY_URL` dari dashboard Cloudinary ke `backend/.env`. Jangan masukkan
-kredensial ke source code atau commit file `.env`. Setelah mengaktifkannya, rebuild backend
-dengan `docker compose up --build`. Upload foto berikutnya lewat Django Admin akan disimpan
-di Cloudinary dan dapat ditampilkan dari semua perangkat. Foto yang sebelumnya tersimpan
-di volume lokal tidak dipindahkan otomatis; unggah ulang melalui admin setelah konfigurasi.
+Foto yang diunggah lewat Django Admin atau dashboard pengurus disimpan sebagai data biner
+di PostgreSQL yang dikonfigurasi melalui `DATABASE_URL`. Dengan begitu, semua pengguna yang
+mengakses backend dan database yang sama dapat melihat foto yang sama. Ukuran maksimum
+setiap foto adalah 5 MB. Data foto menambah ukuran database dan termasuk dalam backup.
+
+Saat berpindah dari penyimpanan file lokal, jalankan:
+
+```powershell
+docker compose exec api /app/.venv/bin/python manage.py import_local_media
+```
+
+Perintah tersebut menyalin foto yang masih ada di volume media lama ke database. File yang
+tidak ada di volume tersebut perlu diunggah ulang.
 
 #### Cara menjalankan lokal
 cd backend

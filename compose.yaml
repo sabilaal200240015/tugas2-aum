@@ -5,6 +5,8 @@ services:
     restart: unless-stopped
     env_file:
       - ./backend/.env
+    environment:
+      DEBUG: "False"
     ports:
       - "8000:8000"
     volumes:

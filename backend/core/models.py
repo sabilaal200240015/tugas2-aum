@@ -2,6 +2,8 @@ from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
 
+from .validators import validate_image_size
+
 
 def buat_slug_unik(model_class, teks, instance_pk=None):
     dasar_slug = slugify(teks) or "item"
@@ -36,7 +38,9 @@ class Profil(models.Model):
     telepon = models.CharField(max_length=50, blank=True)
     email = models.EmailField(blank=True)
     jam_layanan = models.CharField(max_length=150, blank=True)
-    hero_gambar = models.ImageField(upload_to="profil/", blank=True, null=True)
+    hero_gambar = models.ImageField(
+        upload_to="profil/", blank=True, null=True, validators=[validate_image_size]
+    )
 
     angka_1_label = models.CharField(max_length=100, default="Siswa Aktif")
     angka_1_nilai = models.CharField(max_length=50, default="0")
@@ -62,7 +66,9 @@ class Pengurus(models.Model):
     nama = models.CharField(max_length=150)
     jabatan = models.CharField(max_length=150)
     periode = models.CharField(max_length=50, blank=True)
-    foto = models.ImageField(upload_to="pengurus/", blank=True, null=True)
+    foto = models.ImageField(
+        upload_to="pengurus/", blank=True, null=True, validators=[validate_image_size]
+    )
     urutan = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -78,7 +84,9 @@ class Layanan(models.Model):
     slug = models.SlugField(max_length=180, unique=True, blank=True)
     ringkasan = models.TextField(blank=True)
     deskripsi = models.TextField()
-    gambar = models.ImageField(upload_to="layanan/", blank=True, null=True)
+    gambar = models.ImageField(
+        upload_to="layanan/", blank=True, null=True, validators=[validate_image_size]
+    )
     urutan = models.PositiveIntegerField(default=0)
 
     class Meta:
@@ -112,7 +120,9 @@ class Berita(models.Model):
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     ringkasan = models.TextField(blank=True)
     isi = models.TextField()
-    gambar_sampul = models.ImageField(upload_to="berita/", blank=True, null=True)
+    gambar_sampul = models.ImageField(
+        upload_to="berita/", blank=True, null=True, validators=[validate_image_size]
+    )
     tanggal_terbit = models.DateTimeField(default=timezone.now)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="draf")
 
@@ -172,3 +182,15 @@ class TautanTerkait(models.Model):
 
     def __str__(self):
         return self.nama
+
+
+class MediaAsset(models.Model):
+    name = models.CharField(max_length=255, primary_key=True)
+    content = models.BinaryField()
+    content_type = models.CharField(max_length=100)
+    size = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "File media"
+        verbose_name_plural = "File media"

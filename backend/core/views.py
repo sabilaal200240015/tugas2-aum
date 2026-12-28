@@ -1,4 +1,7 @@
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.views.decorators.http import require_GET
 from rest_framework import filters, mixins, viewsets
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny, DjangoModelPermissions
@@ -11,6 +14,7 @@ from .models import (
     Agenda,
     Berita,
     Layanan,
+    MediaAsset,
     Pengurus,
     PesanMasuk,
     Profil,
@@ -26,6 +30,14 @@ from .serializers import (
     ProfilSerializer,
     TautanTerkaitSerializer,
 )
+
+
+@require_GET
+def database_media(request, name):
+    asset = get_object_or_404(MediaAsset, name=name)
+    response = HttpResponse(asset.content, content_type=asset.content_type)
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
 class BeritaPagination(PageNumberPagination):
