@@ -63,7 +63,7 @@ export default function Home() {
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow"><span /> SMP Muhammadiyah 1 Simpon · Surakarta</p>
-            <h1>Ilmu, iman, dan prestasi <span>tumbuh bersama.</span></h1>
+            <h1>Kualitas jadi Prioritas, <span>Prestasi Jadi Tradisi</span></h1>
             <p className="hero-description">
               Ruang belajar untuk membentuk generasi berakhlak mulia, cerdas,
               terampil, dan percaya diri dalam berkarya.
