@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../services/api';
+import MediaImage from '../components/MediaImage';
 
 export default function Profil() {
   const [profil, setProfil] = useState(null);
@@ -28,7 +29,12 @@ export default function Profil() {
   return (
     <main style={styles.container}>
       <h1 style={{ color: '#3b4194', marginBottom: '1rem' }}>Profil Sekolah</h1>
-      {profil.hero_gambar && <img src={profil.hero_gambar} alt={profil.nama} style={styles.hero} />}
+      <MediaImage
+        src={profil.hero_gambar}
+        alt={profil.nama}
+        loading="eager"
+        style={styles.hero}
+      />
       <section style={styles.card}>
         <h2 style={styles.heading}>{profil.nama}</h2>
         {profil.tentang && <p style={styles.text}>{profil.tentang}</p>}

@@ -10,8 +10,15 @@ from .models import (
 )
 
 
+class StoredImageField(serializers.ImageField):
+    def to_representation(self, value):
+        if not value or not value.storage.exists(value.name):
+            return None
+        return super().to_representation(value)
+
+
 class ProfilSerializer(serializers.ModelSerializer):
-    hero_gambar = serializers.ImageField(use_url=True, required=False, allow_null=True)
+    hero_gambar = StoredImageField(use_url=True, required=False, allow_null=True)
 
     class Meta:
         model = Profil
@@ -19,7 +26,7 @@ class ProfilSerializer(serializers.ModelSerializer):
 
 
 class PengurusSerializer(serializers.ModelSerializer):
-    foto = serializers.ImageField(use_url=True, required=False, allow_null=True)
+    foto = StoredImageField(use_url=True, required=False, allow_null=True)
 
     class Meta:
         model = Pengurus
@@ -27,7 +34,7 @@ class PengurusSerializer(serializers.ModelSerializer):
 
 
 class LayananSerializer(serializers.ModelSerializer):
-    gambar = serializers.ImageField(use_url=True, required=False, allow_null=True)
+    gambar = StoredImageField(use_url=True, required=False, allow_null=True)
 
     class Meta:
         model = Layanan
@@ -36,7 +43,7 @@ class LayananSerializer(serializers.ModelSerializer):
 
 
 class BeritaSerializer(serializers.ModelSerializer):
-    gambar_sampul = serializers.ImageField(use_url=True, required=False, allow_null=True)
+    gambar_sampul = StoredImageField(use_url=True, required=False, allow_null=True)
 
     class Meta:
         model = Berita

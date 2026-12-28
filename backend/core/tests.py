@@ -14,6 +14,7 @@ from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .models import Agenda, Berita, MediaAsset, Pengurus, PesanMasuk
+from .serializers import PengurusSerializer
 from .storage import NeonMediaStorage
 from .validators import MAX_IMAGE_SIZE_BYTES
 
@@ -110,6 +111,17 @@ class NeonMediaStorageTests(TestCase):
 
         with self.assertRaises(ValidationError):
             storage.save("pengurus/large.png", content)
+
+    def test_api_omits_urls_for_images_missing_from_storage(self):
+        person = Pengurus.objects.create(
+            nama="Pengurus Tanpa Berkas",
+            jabatan="Ketua",
+            foto="pengurus/tidak-tersedia.png",
+        )
+
+        serialized = PengurusSerializer(person, context={"request": None}).data
+
+        self.assertIsNone(serialized["foto"])
 
 
 class PublicApiTests(APITestCase):

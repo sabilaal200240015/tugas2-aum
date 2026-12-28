@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
 import NotFound from './NotFound';
+import MediaImage from '../components/MediaImage';
 
 export default function LayananDetail() {
   const { slug } = useParams();
@@ -36,7 +37,7 @@ export default function LayananDetail() {
     <main style={styles.container}>
       <Link to="/layanan" style={styles.back}>← Kembali ke Layanan</Link>
       <h1 style={styles.heading}>{item.nama}</h1>
-      {item.gambar && <img src={item.gambar} alt={item.nama} style={styles.img} />}
+      <MediaImage src={item.gambar} alt={item.nama} style={styles.img} />
       <p style={styles.ringkasan}>{item.ringkasan}</p>
       <div style={styles.deskripsi}>{item.deskripsi}</div>
     </main>

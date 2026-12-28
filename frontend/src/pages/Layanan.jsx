@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
+import MediaImage from '../components/MediaImage';
 
 export default function Layanan() {
   const [items, setItems] = useState([]);
@@ -25,9 +26,7 @@ export default function Layanan() {
       <div style={styles.grid}>
         {items.map((item) => (
           <div key={item.slug || item.id} style={styles.card}>
-            {item.gambar && (
-              <img src={item.gambar} alt={item.nama} style={styles.img} />
-            )}
+            <MediaImage src={item.gambar} alt={item.nama} style={styles.img} />
             <div style={styles.body}>
               <h2 style={styles.title}>{item.nama}</h2>
               <p style={styles.text}>{item.ringkasan}</p>

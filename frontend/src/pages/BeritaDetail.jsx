@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiFetch } from '../services/api';
 import NotFound from './NotFound';
+import MediaImage from '../components/MediaImage';
 
 export default function BeritaDetail() {
   const { slug } = useParams();
@@ -43,9 +44,11 @@ export default function BeritaDetail() {
       <Link to="/berita" style={styles.back}>← Kembali ke Berita</Link>
       <h1 style={styles.heading}>{berita.judul}</h1>
       <p style={styles.date}>{berita.tanggal_terbit}</p>
-      {berita.gambar_sampul && (
-        <img src={berita.gambar_sampul} alt={berita.judul} style={styles.img} />
-      )}
+      <MediaImage
+        src={berita.gambar_sampul}
+        alt={berita.judul}
+        style={styles.img}
+      />
       <div style={styles.content}>{berita.isi}</div>
 
       {lainnya.length > 0 && (
