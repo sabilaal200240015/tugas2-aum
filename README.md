@@ -23,7 +23,11 @@ Project website profil SMP Muhammadiyah 1 Simpon (AUM Pendidikan) untuk memenuhi
 
 #### Menjalankan seluruh aplikasi dengan Docker Compose
 
-Dari direktori root repository, salin konfigurasi backend lalu jalankan layanan:
+Dari direktori root repository, pastikan `backend/.env` berisi konfigurasi backend
+dan `DATABASE_URL` dengan connection string database yang valid. Untuk Neon, gunakan
+connection string dari dashboard Neon; jangan commit file `.env` atau membagikan
+kredensialnya. Jika belum memiliki file `.env`, salin contoh lalu atur `DATABASE_URL`
+sebelum menjalankan Compose:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
@@ -32,7 +36,9 @@ docker compose up --build
 
 Frontend tersedia di `http://localhost:3000` dan API di `http://localhost:8000/api/`.
 Migrasi database berjalan otomatis saat container API dimulai. Untuk mengisi data contoh,
-jalankan `docker compose exec api /app/.venv/bin/python manage.py seed_data`.
+jalankan `docker compose exec api /app/.venv/bin/python manage.py seed_data`. File contoh
+menggunakan SQLite untuk pengembangan langsung; Compose akan menggunakan `DATABASE_URL`
+dari `backend/.env`.
 
 #### Cara menjalankan lokal
 cd backend

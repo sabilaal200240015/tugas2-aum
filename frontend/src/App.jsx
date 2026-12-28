@@ -8,6 +8,7 @@ import LayananDetail from './pages/LayananDetail'
 import Berita from './pages/Berita'
 import BeritaDetail from './pages/BeritaDetail'
 import Agenda from './pages/Agenda'
+import Pengurus from './pages/Pengurus'
 import Kontak from './pages/Kontak'
 import Masuk from './pages/Masuk'
 import Kelola from './pages/Kelola'
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="/berita" element={<Berita />} />
             <Route path="/berita/:slug" element={<BeritaDetail />} />
             <Route path="/agenda" element={<Agenda />} />
+            <Route path="/pengurus" element={<Pengurus />} />
             <Route path="/kontak" element={<Kontak />} />
             <Route path="/masuk" element={<Masuk />} />
             <Route path="/kelola" element={<Kelola />} />

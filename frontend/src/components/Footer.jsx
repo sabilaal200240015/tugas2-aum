@@ -7,6 +7,7 @@ const navigation = [
   { to: '/layanan', label: 'Program & Layanan' },
   { to: '/berita', label: 'Berita' },
   { to: '/agenda', label: 'Agenda' },
+  { to: '/pengurus', label: 'Pengurus' },
   { to: '/kontak', label: 'Kontak' },
 ]
 

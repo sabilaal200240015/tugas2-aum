@@ -6,6 +6,7 @@ const links = [
   { to: '/layanan', label: 'Program' },
   { to: '/berita', label: 'Berita' },
   { to: '/agenda', label: 'Agenda' },
+  { to: '/pengurus', label: 'Pengurus' },
   { to: '/kontak', label: 'Kontak' },
 ]
 
