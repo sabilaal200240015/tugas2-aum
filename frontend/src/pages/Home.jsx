@@ -1,4 +1,12 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+
+const heroSlides = [
+  { src: '/images/simpon-exhibition.jpeg', label: 'Siswa memamerkan karya Simpon' },
+  { src: '/images/student-recycling.jpeg', label: 'Proyek daur ulang siswa' },
+  { src: '/images/student-robotics.jpeg', label: 'Karya robotik siswa' },
+  { src: '/images/school-campus.jpg', label: 'Lingkungan SMP Muhammadiyah 1 Simpon' },
+]
 
 const values = [
   {
@@ -25,9 +33,32 @@ const highlights = [
 ]
 
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length)
+    }, 5500)
+
+    return () => window.clearInterval(intervalId)
+  }, [])
+
   return (
     <main className="home-page">
       <section className="hero-section">
+        <div className="hero-slides" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <img
+              className={`hero-slide${index === activeSlide ? ' is-active' : ''}`}
+              src={slide.src}
+              alt=""
+              key={slide.src}
+            />
+          ))}
+        </div>
+        <div className="hero-overlay" aria-hidden="true" />
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
@@ -81,6 +112,18 @@ export default function Home() {
             <span className="bottom-divider" />
             <span>Siap meraih masa depan</span>
           </div>
+        </div>
+        <div className="hero-slide-controls" role="group" aria-label="Pilih foto latar">
+          {heroSlides.map((slide, index) => (
+            <button
+              className={`hero-slide-control${index === activeSlide ? ' is-active' : ''}`}
+              type="button"
+              aria-label={`Tampilkan foto latar: ${slide.label}`}
+              aria-pressed={index === activeSlide}
+              key={slide.src}
+              onClick={() => setActiveSlide(index)}
+            />
+          ))}
         </div>
       </section>
 

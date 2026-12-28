@@ -366,14 +366,44 @@ select:focus-visible {
 .hero-section {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 86% 48%, rgb(91 100 185 / 45%), transparent 36%),
     linear-gradient(118deg, var(--brand-deep), var(--brand) 66%, #4b53a7);
   color: var(--white);
 }
 
+.hero-slides {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(15 21 51 / 82%), rgb(24 31 76 / 67%) 52%, rgb(15 21 51 / 73%));
+}
+
 .hero-pattern {
   position: absolute;
+  z-index: 2;
   inset: 0 0 0 48%;
   background-image: radial-gradient(rgb(255 255 255 / 13%) 1px, transparent 1px);
   background-position: 0 0;
@@ -385,6 +415,7 @@ select:focus-visible {
 
 .hero-inner {
   position: relative;
+  z-index: 3;
   display: grid;
   width: min(1160px, calc(100% - 48px));
   min-height: 540px;
@@ -645,8 +676,42 @@ select:focus-visible {
 
 .hero-bottom {
   position: relative;
+  z-index: 3;
   border-top: 1px solid rgb(255 255 255 / 14%);
   background: rgb(18 20 64 / 20%);
+}
+
+.hero-slide-controls {
+  position: absolute;
+  z-index: 4;
+  right: max(24px, calc((100% - 1160px) / 2));
+  bottom: 68px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-slide-control {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 999px;
+  padding: 0;
+  background: rgb(255 255 255 / 50%);
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.hero-slide-control.is-active {
+  width: 24px;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.hero-slide-control:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 .hero-bottom-inner {
@@ -1557,5 +1622,12 @@ select:focus {
 
   .fact-card {
     min-height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide-control {
+    transition: none;
   }
 }
