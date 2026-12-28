@@ -620,7 +620,7 @@ select:focus-visible {
   position: absolute;
   z-index: 2;
   right: -2px;
-  bottom: 52px;
+  bottom: -8px;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -1452,7 +1452,7 @@ select:focus {
 
   .hero-accreditation {
     right: max(0px, calc(50% - 160px));
-    bottom: 0;
+    bottom: -45px;
     transform: translateX(25%);
   }
 
