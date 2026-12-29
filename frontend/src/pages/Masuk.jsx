@@ -85,7 +85,7 @@ export default function Masuk() {
 
 const styles = {
   container: { maxWidth: 440, margin: '4rem auto', padding: '0 1rem' },
-  card: { border: '1px solid #d1e7dd', borderRadius: 12, padding: '2rem', background: '#fff' },
+  card: { border: '1px solid #e5e7f0', borderRadius: 12, padding: '2rem', background: '#fff' },
   heading: { color: '#3b4194', margin: '0 0 0.3rem', fontSize: '1.6rem' },
   sub: { color: '#6b7280', fontSize: '0.92rem', marginBottom: '1.5rem' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.7rem', borderRadius: 8, fontSize: '0.9rem', marginBottom: '1rem' },

@@ -46,7 +46,7 @@ const styles = {
   heading: { color: '#3b4194', marginBottom: '1.5rem' },
   error: { color: '#b91c1c', background: '#fee2e2', padding: '0.75rem', borderRadius: 8 },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' },
-  card: { border: '1px solid #d1e7dd', borderRadius: 10, overflow: 'hidden', background: '#fff' },
+  card: { border: '1px solid #e5e7f0', borderRadius: 10, overflow: 'hidden', background: '#fff' },
   img: { display: 'block', width: '100%', aspectRatio: '3 / 4', objectFit: 'cover' },
   body: { padding: '1rem' },
   title: { margin: '0 0 0.5rem', fontSize: '1.15rem', color: '#3b4194' },

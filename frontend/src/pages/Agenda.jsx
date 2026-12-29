@@ -58,7 +58,7 @@ const styles = {
   heading: { color: '#3b4194', marginBottom: '1.5rem' },
   section: { marginBottom: '2.5rem' },
   subHeading: { color: '#3b4194', borderBottom: '2px solid #3b4194', paddingBottom: '0.4rem', marginBottom: '1rem' },
-  card: { border: '1px solid #d1e7dd', borderRadius: 10, padding: '1rem 1.2rem', marginBottom: '1rem', background: '#fff' },
+  card: { border: '1px solid #e5e7f0', borderRadius: 10, padding: '1rem 1.2rem', marginBottom: '1rem', background: '#fff' },
   title: { margin: '0 0 0.4rem', color: '#3b4194' },
   meta: { margin: '0.2rem 0', fontSize: '0.92rem', color: '#374151' },
   text: { margin: '0.5rem 0 0', fontSize: '0.92rem', color: '#4b5563' },

@@ -39,7 +39,7 @@ const styles = {
     gap: '0.65rem',
     padding: '1.5rem',
     color: '#3b4194',
-    background: 'linear-gradient(135deg, #edf4f1, #f3f5fb)',
+    background: 'linear-gradient(135deg, #f2f1ff, #f3f5fb)',
     fontSize: '0.9rem',
     fontWeight: 600,
     textAlign: 'center',

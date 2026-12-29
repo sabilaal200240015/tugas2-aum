@@ -77,7 +77,7 @@ const styles = {
   date: { color: '#6b7280', fontSize: '0.9rem', marginBottom: '1rem' },
   img: { width: '100%', maxHeight: 400, objectFit: 'cover', borderRadius: 10, marginBottom: '1.2rem' },
   content: { fontSize: '1rem', lineHeight: 1.75, color: '#1f2937', whiteSpace: 'pre-line' },
-  related: { marginTop: '3rem', borderTop: '1px solid #d1e7dd', paddingTop: '1.5rem' },
+  related: { marginTop: '3rem', borderTop: '1px solid #e5e7f0', paddingTop: '1.5rem' },
   subHeading: { color: '#3b4194', fontSize: '1.2rem', marginBottom: '0.8rem' },
   list: { paddingLeft: '1.2rem' },
   listItem: { marginBottom: '0.5rem' },

@@ -139,7 +139,7 @@ const styles = {
   container: { maxWidth: 1000, margin: '2rem auto', padding: '0 1rem' },
   heading: { color: '#3b4194', marginBottom: '1.5rem' },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' },
-  card: { border: '1px solid #d1e7dd', borderRadius: 10, padding: '1.5rem', background: '#fff' },
+  card: { border: '1px solid #e5e7f0', borderRadius: 10, padding: '1.5rem', background: '#fff' },
   subHeading: { color: '#3b4194', margin: '0 0 1rem', fontSize: '1.2rem' },
   info: { margin: '0.6rem 0', fontSize: '0.95rem', color: '#374151', lineHeight: 1.5 },
   form: { display: 'flex', flexDirection: 'column', gap: '0.9rem' },

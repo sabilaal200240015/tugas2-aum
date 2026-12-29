@@ -74,14 +74,14 @@ export default function Berita() {
 }
 
 const styles = {
-  card: { background: '#fff', border: '1px solid #d9e6e0', padding: '1.5rem', borderRadius: 10 },
+  card: { background: '#fff', border: '1px solid #e5e7f0', padding: '1.5rem', borderRadius: 10 },
   date: { fontSize: '0.85rem', color: '#3b4194', fontWeight: 'bold' },
   title: { margin: '0.4rem 0 0.6rem', color: '#222', fontSize: '1.25rem' },
   text: { margin: 0, color: '#555', lineHeight: 1.6 },
   link: { color: 'inherit', textDecoration: 'none' },
   search: { display: 'flex', gap: '0.5rem', marginBottom: '1.2rem' },
-  input: { flex: 1, padding: '0.65rem', border: '1px solid #d9e6e0', borderRadius: 6 },
-  button: { border: 0, borderRadius: 6, background: '#0f4c3a', color: '#fff', padding: '0.65rem 1rem', cursor: 'pointer' },
+  input: { flex: 1, padding: '0.65rem', border: '1px solid #e5e7f0', borderRadius: 6 },
+  button: { border: 0, borderRadius: 6, background: '#3b4194', color: '#fff', padding: '0.65rem 1rem', cursor: 'pointer' },
   pagination: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginTop: '1.5rem' },
   error: { color: '#b91c1c' },
 };

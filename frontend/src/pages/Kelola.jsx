@@ -255,7 +255,7 @@ export default function Kelola() {
           <p>Belum ada pesan masuk.</p>
         ) : (
           pesanList.map((msg) => (
-            <div key={msg.id} style={{ ...styles.msgBox, background: msg.sudah_dibaca ? '#f9fafb' : '#ecfdf5' }}>
+            <div key={msg.id} style={{ ...styles.msgBox, background: msg.sudah_dibaca ? '#f9fafb' : '#f2f1ff' }}>
               <div style={styles.msgHeader}>
                 <strong>{msg.subjek}</strong>
                 <span style={msg.sudah_dibaca ? styles.badgeGray : styles.badgeGreen}>
@@ -282,7 +282,7 @@ const styles = {
   header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' },
   heading: { color: '#3b4194', margin: 0 },
   subHeading: { color: '#3b4194', margin: '0 0 1rem', fontSize: '1.2rem' },
-  card: { border: '1px solid #d1e7dd', borderRadius: 10, padding: '1.5rem', marginBottom: '1.5rem', background: '#fff' },
+  card: { border: '1px solid #e5e7f0', borderRadius: 10, padding: '1.5rem', marginBottom: '1.5rem', background: '#fff' },
   form: { display: 'flex', flexDirection: 'column', gap: '0.8rem' },
   row: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.8rem' },
   input: { padding: '0.6rem 0.8rem', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: '0.92rem' },
@@ -296,7 +296,7 @@ const styles = {
   td: { padding: '0.6rem', borderBottom: '1px solid #e5e7eb', fontSize: '0.9rem' },
   badgeGreen: { background: '#d1fae5', color: '#065f46', padding: '0.2rem 0.55rem', borderRadius: 999, fontSize: '0.78rem', fontWeight: 'bold' },
   badgeGray: { background: '#e5e7eb', color: '#374151', padding: '0.2rem 0.55rem', borderRadius: 999, fontSize: '0.78rem' },
-  msgBox: { border: '1px solid #d1e7dd', borderRadius: 8, padding: '1rem', marginBottom: '0.8rem' },
+  msgBox: { border: '1px solid #e5e7f0', borderRadius: 8, padding: '1rem', marginBottom: '0.8rem' },
   msgHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3rem' },
   meta: { margin: '0.2rem 0', fontSize: '0.85rem', color: '#4b5563' },
   text: { margin: '0.5rem 0 0.8rem', fontSize: '0.92rem', color: '#1f2937' },
